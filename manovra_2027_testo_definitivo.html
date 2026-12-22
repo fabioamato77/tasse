@@ -25,8 +25,8 @@ h1{font-family:var(--f-display);font-weight:700;font-size:clamp(24px,4.6vw,32px)
 .tab{font-family:var(--f-display);font-weight:700;font-size:19px;padding:7px 20px 6px;border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;background:#f4f5f7;color:var(--muted);cursor:pointer}
 .tab[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .tab:focus-visible,.chip:focus-visible,.more:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-@media (max-width:600px){.tiles{grid-template-columns:repeat(2,1fr)}}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+
 .tile{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-width:0}
 .tile .n{font-size:13px;font-weight:600;color:var(--muted)}
 .tile .b{font-family:var(--f-display);font-weight:700;font-size:28px;line-height:1.1;font-variant-numeric:tabular-nums;margin-top:4px}
@@ -73,7 +73,7 @@ h1{font-size:clamp(17px,3.6vw,22px);margin:3px 0 0}
 .tabs{gap:6px}
 .tab{font-size:15px;padding:4px 14px 3px;border-radius:6px 6px 0 0}
 .tiles{gap:6px}
-@media (max-width:480px){.tiles{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:700px){.tiles{grid-template-columns:repeat(2,1fr)}.tile.wide{grid-column:1/-1}}
 .tile{padding:7px 10px;border-radius:8px}
 .tile .n{font-size:11px}
 .tile .b{font-size:20px;margin-top:2px}
@@ -118,6 +118,7 @@ details p,details li{font-size:12.5px;line-height:1.4;margin:4px 0}
   <section class="blk" id="s-e"></section>
   <section class="blk" id="s-m"></section>
   <section class="blk" id="s-s"></section>
+  <section class="blk" id="s-ms"></section>
 
   <details>
     <summary>Misure cambiate in Commissione: effetto non ancora quantificato</summary>
@@ -133,7 +134,7 @@ details p,details li{font-size:12.5px;line-height:1.4;margin:4px 0}
     <p><b>Segno.</b> Un valore positivo migliora i conti pubblici, uno negativo li peggiora. Milioni di euro.</p>
     <p><b>Fonti.</b> Gli importi delle imposte vengono dalle tabelle della relazione tecnica al ddl originale; le spese sono i limiti di spesa scritti nel testo. Il confronto con il testo della Commissione è fatto sul <b>testo a fronte</b> (A.C. 3174-bis-A/R): per le misure il cui testo non è cambiato i numeri restano quelli della relazione tecnica; per quelle cambiate l'effetto va ricalcolato e non è incluso nei totali. Il bollo sugli estratti conto delle società è una stima della stampa.</p>
     <p><b>Strutturale o temporanea.</b> Classificazione nostra: «S» non ha scadenza o va a regime, «T» vale per pochi anni, una tantum o si riassorbe.</p>
-    <p><b>Cosa manca.</b> Non è il totale ufficiale della manovra: sono voci selezionate. Restano fuori, tra le altre, giochi diversi dal Preu, tabacchi, pensioni, pubblico impiego, fondi della Difesa e nuove misure minori.</p>
+    <p><b>Cosa manca.</b> Non è il totale ufficiale della manovra: sono voci selezionate. Restano fuori, tra le altre, giochi diversi dal Preu, tabacchi, pubblico impiego, fondi della Difesa, i tagli alle dotazioni dei ministeri (comma 862, allegato 11) e nuove misure minori. Tra le minori spese, le pensioni sono elencate tra le misure cambiate perché il testo attuale non è stato ancora ricalcolato.</p>
     <p class="src">Elaborazione ilfattoquotidiano.it su ddl di bilancio 2027-2029, relazione tecnica e testo della Commissione Bilancio.</p>
   </details>
 </div>
@@ -187,6 +188,12 @@ details p,details li{font-size:12.5px;line-height:1.4;margin:4px 0}
     ["57-61","Credito d'imposta per il cloud",-30,-30,-30,"T","2027-2029","ok"],
     ["247-250","Bonus madri da 100 euro al mese",null,null,null,"S","Il tetto di 40.000 euro resta solo per chi ha due figli, quindi il costo sale","mod",[-842.7,-845.7,-845.7]]
   ];
+  var MS=[
+    ["234","Rivalutazione delle pensioni più alte nel 2027",null,null,null,"S","Rivalutazione al 100% fino a 4 volte il minimo Inps; 90% (nel ddl 85%) fino a 5 volte; 60% (nel ddl 53%) fino a 6 volte; 47%, 37% e 32% oltre. La relazione tecnica sul ddl stimava 1.476 milioni lordi, 885 al netto degli effetti fiscali. Il testo attuale risparmia meno","mod",[885,885,885]],
+    ["866","Taglio all'autorizzazione di spesa del dl 48/2023 (art. 13, comma 8, lett. a)",100,100,100,"S","100 milioni l'anno dal 2027, economie per minore spesa per prestazioni secondo la relazione tecnica","ok"],
+    ["862","Versamento all'entrata della Presidenza del Consiglio",60,60,60,"S","60 milioni l'anno dal 2027, nell'ambito del concorso delle amministrazioni centrali alla manovra","ok"],
+    ["865","Giacenze Enit versate all'erario",30,0,0,"T","Una tantum nel 2027: 30 milioni dalla contabilità speciale dell'Agenzia nazionale del turismo","ok"]
+  ];
   var GONE=[
     ["Ires +3 punti per banche e assicurazioni (art. 18 del ddl)","stralciata","ddl: +783,7 · +694,6 · 0"],
     ["Imposta sulle riserve matematiche dei rami vita (art. 18)","stralciata","ddl: +258,0 · +9,8 · +3,7"],
@@ -202,7 +209,7 @@ details p,details li{font-size:12.5px;line-height:1.4;margin:4px 0}
     return (v<0?"−":"+")+s;
   }
   function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
-  var yr=0, flt='all', open={e:false,m:false,s:false};
+  var yr=0, flt='all', open={e:false,m:false,s:false,ms:false};
   var TOP=4;
   try{var h=(location.hash||'').replace('#','');var i=YEARS.indexOf(h);if(i>=0)yr=i}catch(e){}
 
@@ -265,20 +272,23 @@ details p,details li{font-size:12.5px;line-height:1.4;margin:4px 0}
     });
     // tiles
     var tl=document.getElementById('tiles'); tl.textContent='';
-    var se=sum(E,yr,true), sm=sum(M,yr,true), ss=sum(S,yr,true);
+    var se=sum(E,yr,true), sm=sum(M,yr,true), ss=sum(S,yr,true), sms=sum(MS,yr,true);
     tl.appendChild(tile('e','Maggiori entrate',se));
     tl.appendChild(tile('m','Minori entrate',sm));
     tl.appendChild(tile('s','Spese',ss));
-    var all=[E,M,S], st=0, tt=0;
+    var mx=el('div','split'); mx.appendChild(el('span',null,'pensioni da ricalcolare'));
+    tl.appendChild(tile('e','Minori spese',sms,mx));
+    var all=[E,M,S,MS], st=0, tt=0;
     all.forEach(function(rows){rows.forEach(function(r){if(quant(r)){if(r[5]==='S')st+=r[2+yr];else tt+=r[2+yr]}})});
     var sp=el('div','split'); sp.appendChild(el('span',null,'strutturali '+f(st))); sp.appendChild(el('span',null,'temporanee '+f(tt)));
-    tl.appendChild(tile('net','Saldo delle voci elencate',se+sm+ss,sp));
+    var nt=tile('net','Saldo delle voci elencate',se+sm+ss+sms,sp); nt.classList.add('wide'); tl.appendChild(nt);
     block('s-e','e','Maggiori entrate',E);
     block('s-m','m','Minori entrate',M);
     block('s-s','s','Spese',S);
+    block('s-ms','ms','Minori spese',MS);
     // cambiate
     var ch=document.getElementById('changed'); ch.textContent='';
-    E.concat(M,S).filter(function(r){return r[7]==='mod'}).forEach(function(r){
+    E.concat(M,S,MS).filter(function(r){return r[7]==='mod'}).forEach(function(r){
       var w=r[8], li=el('li');
       li.appendChild(el('b',null,r[1]+' (commi '+r[0]+') — modificata. '));
       li.appendChild(document.createTextNode(r[6]+'. Ddl: '+f(w[0])+' · '+f(w[1])+' · '+f(w[2])+'.'));
